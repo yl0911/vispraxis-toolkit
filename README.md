@@ -26,18 +26,6 @@ vispraxis-toolkit/
 当前按数据集工具、文档内容处理、视觉算法与图像处理、服务调度辅助四个功能域整理。
 完整的“脚本—功能描述—Test / 业务调用参考”对应关系见 [功能清单](docs/function-catalog.md)。
 
-## VisPraxis 能力中心的服务脚本
-
-后端从同级的 `vispraxis-toolkit` 读取这两个脚本。仓库位置不同时，将 `VISPRAXIS_TOOLKIT_ROOT` 指向本仓库根目录。能力卡配置由 VisPraxis 保管，迁移到其他 Windows 用户时重新填写账号和密钥。
-
-- [Redis 图像读取](scripts/datasets/redis_images.py) 需要 `redis>=5,<8`。默认读取最新 10 张，队尾最新时加 `--newest-last`。指定 `--root` 后按 `大类/question/版本` 保存，默认大类 `redis`、版本 `latest`。同一目录内按内容去重。单独使用脚本时从 `VISPRAXIS_REDIS_USERNAME` 和 `VISPRAXIS_REDIS_PASSWORD` 读取凭据。
-- [admin 监控服务](scripts/automation/admin_monitor.py) 仅使用 Python 标准库。支持健康检查、任务列表、小时报表、夜间报表和日报。健康检查无需密钥，其他请求从 `VISPRAXIS_ADMIN_API_KEY` 获取。报表支持 `--at "YYYY-MM-DD HH:mm"`。
-
-```powershell
-python scripts/datasets/redis_images.py --host localhost --prefix demo:images: --question example
-python scripts/automation/admin_monitor.py --url http://localhost:8080/api/v1 --query health
-```
-
 ## 使用方式
 
 通用脚本可以直接查看帮助并调用：
